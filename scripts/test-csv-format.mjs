@@ -1,0 +1,24 @@
+// Run: node --experimental-strip-types scripts/test-csv-format.mjs
+import { csvCell, toCsv, csvFileName } from '../src/lib/csvFormat.ts';
+let n = 0, failed = 0;
+const check = (name, cond) => { n += 1; if (!cond) { failed += 1; console.error(`FAIL ${name}`); } };
+check('plain text unchanged', csvCell('Ada Obi') === 'Ada Obi');
+check('comma is quoted', csvCell('a,b') === '"a,b"');
+check('quotes are doubled', csvCell('say "hi"') === '"say ""hi"""');
+check('newline is quoted', csvCell('a\nb') === '"a\nb"');
+check('null / undefined are empty', csvCell(null) === '' && csvCell(undefined) === '');
+check('numbers pass through', csvCell(42) === '42' && csvCell(-5) === '-5' && csvCell('-5.5') === '-5.5');
+check('formula start is neutralised: =', csvCell('=SUM(A1:A2)') === "'=SUM(A1:A2)");
+check('formula start is neutralised: +', csvCell('+1+1') === "'+1+1");
+check('formula start is neutralised: @', csvCell('@cmd') === "'@cmd");
+check('formula start is neutralised: -', csvCell('-2+3') === "'-2+3");
+check('formula with comma is neutralised and quoted', csvCell('=HYPERLINK("x","y")') === `"'=HYPERLINK(""x"",""y"")"`);
+const rows = [{ n: 'Ada', t: 'Fixed pump, 2 h', m: 90 }, { n: '=cmd', t: 'ok', m: null }];
+const csv = toCsv([{ header: 'Name', value: (r) => r.n }, { header: 'Task', value: (r) => r.t }, { header: 'Minutes', value: (r) => r.m }], rows);
+check('starts with a BOM so Excel reads UTF-8', csv.charCodeAt(0) === 0xfeff);
+check('header + rows with CRLF', csv.slice(1) === 'Name,Task,Minutes\r\nAda,"Fixed pump, 2 h",90\r\n\'=cmd,ok,\r\n');
+check('empty list is just the header', toCsv([{ header: 'A', value: () => '' }], []).slice(1) === 'A\r\n');
+check('file name is safe', csvFileName('attendance', '2026-10-01', 'to', '2026-10-16') === 'attendance_2026-10-01_to_2026-10-16.csv');
+check('file name strips path characters', csvFileName('a/b', '../x y') === 'a-b_x-y.csv');
+console.log(`${n - failed}/${n} csv checks passed`);
+if (failed) process.exit(1);

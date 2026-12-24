@@ -1,0 +1,160 @@
+{
+  "expo": {
+    "name": "Wamapp",
+    "slug": "wamapp",
+    "scheme": "wamapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.wamapp.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow Wamapp to use the camera to take photos and videos for chat and for video calls.",
+        "NSMicrophoneUsageDescription": "Allow Wamapp to use the microphone for voice messages, video you record in chat, and voice and video calls.",
+        "NSPhotoLibraryUsageDescription": "Allow Wamapp to attach photos and videos in chat and as evidence when you contest a ticket.",
+        "NSLocationWhenInUseUsageDescription": "Allow Wamapp to use your location while the app is open, to verify you are at your branch for check-in and to show how far you are from it.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSFaceIDUsageDescription": "Allow Wamapp to use Face ID to unlock the app when you return.",
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "NSMotionUsageDescription": "Wamapp may use motion data to improve location accuracy for check-in. It is not used to track you."
+      },
+      "buildNumber": "1"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0F6B5C",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.wamapp.app",
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.WAKE_LOCK"
+      ],
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-dev-client",
+        {
+          "launchMode": "most-recent"
+        }
+      ],
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#0F6B5C"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Wamapp to attach photos and videos in chat and as evidence when you contest a ticket.",
+          "cameraPermission": "Allow Wamapp to use the camera to take photos and videos for chat and for video calls.",
+          "microphonePermission": "Allow Wamapp to use the microphone for voice messages, video you record in chat, and voice and video calls."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Wamapp to use your location to verify you are at your branch for check-in.",
+          "locationAlwaysPermission": false,
+          "locationAlwaysAndWhenInUsePermission": false,
+          "motionUsagePermission": "Wamapp may use motion data to improve location accuracy for check-in. It is not used to track you."
+        }
+      ],
+      "expo-sharing",
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#0F6B5C",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "buildToolsVersion": "36.0.0"
+          }
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow Wamapp to use Face ID to unlock the app when you return."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Wamapp to use the microphone for voice messages, video you record in chat, and voice and video calls.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      "expo-asset",
+      "./plugins/withWebrtcCleanup.js",
+      "expo-image",
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true,
+          "faceIDPermission": "Allow Wamapp to use Face ID to unlock the app when you return."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "8ba3fae2-dd90-4417-a0f4-6975e4ffbefe"
+      }
+    },
+    "owner": "king2001",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/8ba3fae2-dd90-4417-a0f4-6975e4ffbefe",
+      "fallbackToCacheTimeout": 0,
+      "checkAutomatically": "ON_LOAD"
+    }
+  }
+}
